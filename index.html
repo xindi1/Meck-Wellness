@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#173f78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Meck Wellness" />
+  <title>Meck Wellness</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">County Wellness Layer</p>
+        <h1>Meck Wellness</h1>
+        <p class="subtitle">Track activity, regulation, and facility use across Mecklenburg County wellness infrastructure.</p>
+      </div>
+      <button id="themeBtn" class="icon-btn">◐</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="facilities">Facilities</button>
+      <button class="tab" data-tab="log">Log</button>
+      <button class="tab" data-tab="trends">Trends</button>
+      <button class="tab" data-tab="challenges">Challenges</button>
+      <button class="tab" data-tab="data">Data</button>
+    </nav>
+
+    <main>
+      <section id="today" class="panel active">
+        <div class="grid-2">
+          <div class="metric card"><span id="weekMinutes">0</span><small>minutes this week</small></div>
+          <div class="metric card"><span id="visitCount">0</span><small>facilities used</small></div>
+        </div>
+        <div class="card">
+          <h2>Quick Log</h2>
+          <div class="stack">
+            <select id="quickFacility"></select>
+            <select id="quickActivity">
+              <option>Walking</option><option>Swimming</option><option>Strength</option><option>Mobility</option><option>Class</option><option>Basketball</option><option>Sauna</option><option>Outdoor Recreation</option><option>Other</option>
+            </select>
+            <input id="quickDuration" type="number" inputmode="numeric" placeholder="Duration minutes" />
+            <button id="quickLogBtn" class="primary">Save Quick Log</button>
+          </div>
+        </div>
+        <div class="card"><h2>Recent Activity</h2><div id="recentLogs" class="list"></div></div>
+      </section>
+
+      <section id="facilities" class="panel">
+        <div class="card">
+          <div class="row"><h2>Facilities</h2><input id="facilitySearch" class="search" placeholder="Search" /></div>
+          <div id="facilityList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="log" class="panel">
+        <div class="card">
+          <h2>Log Activity</h2>
+          <div class="stack">
+            <label class="field-label" for="logDate">Date</label>
+            <input id="logDate" class="date-input" type="date" />
+            <label class="field-label" for="logTime">Time</label>
+            <input id="logTime" class="time-input" type="time" />
+            <select id="logFacility"></select>
+            <select id="logActivity">
+              <option>Walking</option><option>Swimming</option><option>Strength</option><option>Mobility</option><option>Class</option><option>Basketball</option><option>Track</option><option>Outdoor Recreation</option><option>Sauna</option><option>Other</option>
+            </select>
+            <input id="logDuration" type="number" inputmode="numeric" placeholder="Duration minutes" />
+            <div class="two">
+              <select id="moodBefore"><option>Before 1</option><option>Before 2</option><option selected>Before 3</option><option>Before 4</option><option>Before 5</option></select>
+              <select id="moodAfter"><option>After 1</option><option>After 2</option><option selected>After 3</option><option>After 4</option><option>After 5</option></select>
+            </div>
+            <select id="intensity"><option>Intensity 1</option><option>Intensity 2</option><option selected>Intensity 3</option><option>Intensity 4</option><option>Intensity 5</option></select>
+            <select id="regulation"><option>Grounding</option><option>Energizing</option><option>Calming</option><option>Clarifying</option><option>Neutral</option><option>Draining</option></select>
+            <textarea id="notes" placeholder="What did you do? How did it affect you?"></textarea>
+            <button id="saveLogBtn" class="primary">Save Activity</button>
+          </div>
+        </div>
+        <div class="card"><h2>Activity History</h2><div id="historyList" class="list"></div></div>
+      </section>
+
+      <section id="trends" class="panel">
+        <div class="grid-2">
+          <div class="metric card"><span id="totalMinutes">0</span><small>total minutes</small></div>
+          <div class="metric card"><span id="bestActivity">—</span><small>top activity</small></div>
+        </div>
+        <div class="card"><h2>Facility Pattern</h2><div id="facilityPattern" class="list"></div></div>
+        <div class="card"><h2>Regulation Pattern</h2><div id="regPattern" class="list"></div></div>
+      </section>
+
+      <section id="challenges" class="panel">
+        <div class="card"><h2>Challenges</h2><p class="muted">County-wellness challenges that encourage public wellness infrastructure usage.</p><div id="challengeList" class="list"></div></div>
+      </section>
+
+      <section id="data" class="panel">
+        <div class="card">
+          <h2>Import / Export</h2>
+          <p class="muted">Data saves locally on this device.</p>
+          <div class="button-grid">
+            <button id="exportBtn" class="primary">Export JSON</button>
+            <label for="importFile" class="ghost file-label">Import JSON</label>
+            <input id="importFile" type="file" accept="application/json" hidden />
+            <button id="resetBtn" class="danger">Reset</button>
+          </div>
+        </div>
+        <div class="card"><h2>Positioning</h2><blockquote>The county app shows what is available. Meck Wellness shows what residents actually do — and whether it helps.</blockquote></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
